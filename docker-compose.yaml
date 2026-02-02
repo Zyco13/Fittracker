@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: fittracker-container
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=fittracker-db
+    volumes:
+      - ~/Documents/DEV/Databasfiler:/var/lib/mysql
