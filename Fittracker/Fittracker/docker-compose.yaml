@@ -1,2 +1,11 @@
-[InternetShortcut]
-URL=https://jenseneducation.learnpoint.se/Handlers/FileHandlers/RichTextItemFileHandlers/LearningContentRichTextItemFileHandler.ashx/docker-compose.yaml?ContextId=68de36c4-279f-45c1-9c92-005d386ac2b9&FileId=76447&Disposition=Attachment
+services:
+  db:
+    image: mysql:8.0
+    container_name: fittracker-container
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=fittracker-db
+    volumes:
+      - ~/Documents/DEV/Databasfiler:/var/lib/mysql
